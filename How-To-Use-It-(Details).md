@@ -6,7 +6,9 @@ As a reminder, to specify a value for `Secrets:BaseID` as an environment variabl
 
 ## Valid JSON
 
-A key advantage of using Secrets Manager over something like an SSM Parameter Store `SecureString` parameter is that the design of Secrets Manager expects that the values stored therein will be compound values. SSM Parameter Store allows paths to be queried recursively in order to provide the same functionality, though this was more awkward in practice. The default AWS console UI shows a set of keys and values, which Secrets Manager will store internally as a JSON string. Once JSON is expected, a host of functionality opens up. For example, CloudFormation dynamic references can select a single value from the compound document for use with [the resources that support it][]. This allows decreased configuration complexity and increased synergy between native AWS features and libraries such as this one.
+A key advantage of using Secrets Manager over something like an SSM Parameter Store `SecureString` parameter is that the design of Secrets Manager expects that the values stored therein will be compound values. SSM Parameter Store allows paths to be queried recursively in order to provide the same functionality, though this was more awkward in practice. The default AWS console UI shows a set of keys and values, which Secrets Manager will store internally as a JSON string.
+
+Once JSON is expected, a host of functionality opens up. For example, CloudFormation dynamic references can select a single value from the compound document for use with [the resources that support it][]. This allows decreased configuration complexity and increased synergy between native AWS features and libraries such as this one.
 
 [the resources that support it]: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references.html#template-parameters-dynamic-patterns-resources
 
