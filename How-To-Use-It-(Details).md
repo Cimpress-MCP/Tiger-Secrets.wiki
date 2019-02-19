@@ -14,7 +14,7 @@ Once JSON is expected, a host of functionality opens up. For example, CloudForma
 
 ## Alternative Key Delimiter
 
-One of the members Microsoft.Extensions.Configuration ecosystem is Microsoft.Extensions.Configuration.EnvironmentVariables. This represents configuration as environment variables (natch), which are limited in their format. They must be key/value pairs of a string to a string. This _would_ make it impossible to specify deep configuration values using the library, except that Microsoft.Extensions.Configuration allows configuration to be specified in a flattened-key format. For example, the following JSON document:
+One of the members of the Microsoft.Extensions.Configuration ecosystem is Microsoft.Extensions.Configuration.EnvironmentVariables. This represents configuration as environment variables (natch), which are limited in their format. They must be key/value pairs of a string to a string. This _would_ make it impossible to specify deep configuration values using the library, except that Microsoft.Extensions.Configuration allows configuration to be specified in a flattened-key format. For example, the following JSON document:
 
 ```json
 {
