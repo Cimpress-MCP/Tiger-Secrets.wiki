@@ -34,7 +34,7 @@ One of the members of the Microsoft.Extensions.Configuration ecosystem is Micros
 
 (Perhaps you've noticed that this document has used that format above, or that User Secrets creates flattened JSON documents using this format by default.)
 
-But this form, too, is problematic. UNIX-style environment variables aren't allowed to include the character `:`. An alternative key delimiter was introduced for just this reason. The same configuration as above can be specified on the command-line like this:
+But this form, too, is problematic. UNIX-style environment variable names aren't allowed to include the character `:`. An alternative key delimiter was introduced for just this reason. The same configuration as above can be specified on the command-line like this:
 
 ```bash
 Secrets__BaseId='an-application' dotnet run
