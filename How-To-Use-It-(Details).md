@@ -1,8 +1,6 @@
-## Base ID
+## IDs
 
-This application requires the value for the configuration key `Secrets:BaseId` to be set. This is intended to be an identifier of the _project_, rather than one of a particular _service_. For example, an ASP.NET Core service and a Lambda Function used as an attached compute resource are likely to want to retrieve the same connection strings (or, at least, the passwords for their connection strings). It would be duplicative and prone to error to have to repeat that connection string in `web-service/development` and `attached-lambda/development`, for example. If these components are part of the same CloudFormation template, provide them the same base secrets ID. Of course, if there are secret values which it would be detrimental to expose to one of the components, do what is necessary to achieve security hygiene.
-
-As a reminder, to specify a value for `Secrets:BaseID` as an environment variable, it must be spelled `Secrets__BaseId`.
+As a reminder, to specify a value for (for example) `Secrets:Ids:0` as an environment variable, it must be spelled `Secrets__Ids__0`.
 
 ## Valid JSON
 
@@ -19,7 +17,7 @@ One of the members of the Microsoft.Extensions.Configuration ecosystem is Micros
 ```json
 {
   "Secrets": {
-    "BaseId": "an-application"
+    "Ids": ["an-application", "a-value"]
   }
 }
 ```
@@ -28,7 +26,8 @@ One of the members of the Microsoft.Extensions.Configuration ecosystem is Micros
 
 ```json
 {
-  "Secrets:BaseId": "an-application"
+  "Secrets:BaseId:0": "an-application",
+  "Secrets:BaseId:1": "a-value"
 }
 ```
 
@@ -37,7 +36,7 @@ One of the members of the Microsoft.Extensions.Configuration ecosystem is Micros
 But this form, too, is problematic. UNIX-style environment variable names aren't allowed to include the character `:`. An alternative key delimiter was introduced for just this reason. The same configuration as above can be specified on the command-line like this:
 
 ```bash
-Secrets__BaseId='an-application' dotnet run
+Secrets__Ids__0='an-application' dotnet run
 ```
 
 Similarly, there are situations for which AWS Secrets Manager keys cannot contain colons. For example, CloudFormation dynamic references can only select a key in a JSON-bodied value if that key does not contain a colon – colon is used as the separator for segments of the reference definition. For that reason, Tiger.Secrets also accepts the alternative key delimiter. A secret with the following value:
